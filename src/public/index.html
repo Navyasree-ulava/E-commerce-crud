@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStore | Premium Modular E-Commerce</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="shopping-bag"></i>
+        </div>
+        <span class="logo-text">Aura<span>Store</span></span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="shop">
+          <i data-lucide="store"></i> Shop
+        </button>
+        <button class="nav-btn" data-tab="cart">
+          <i data-lucide="shopping-cart"></i> Cart
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+        <button class="nav-btn" data-tab="orders">
+          <i data-lucide="package"></i> Orders
+        </button>
+        <button class="nav-btn admin-btn" data-tab="admin">
+          <i data-lucide="settings"></i> Manage
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner (Shows only on Shop tab) -->
+  <section id="hero-banner" class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Summer Collection 2026</span>
+      <h1>Redefine Modern Living</h1>
+      <p>Explore our carefully curated collection of premium gadgets, accessories, and furniture designed to elevate your everyday experience.</p>
+      <button class="btn btn-primary btn-large" onclick="scrollToProducts()">
+        Browse Products <i data-lucide="arrow-down" class="btn-icon"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- Tab 1: Shop -->
+    <section id="tab-shop" class="tab-pane active">
+      <div class="shop-controls">
+        <div class="search-bar-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search premium items...">
+        </div>
+        <div class="category-filters" id="category-filters">
+          <button class="filter-btn active" data-category="all">All Items</button>
+          <button class="filter-btn" data-category="electronics">Electronics</button>
+          <button class="filter-btn" data-category="accessories">Accessories</button>
+          <button class="filter-btn" data-category="furniture">Furniture</button>
+          <button class="filter-btn" data-category="home & kitchen">Home & Kitchen</button>
+        </div>
+      </div>
+
+      <div class="section-title-wrapper" id="products-list-anchor">
+        <h2>Curated Collection</h2>
+        <p>Handpicked designs featuring exceptional craftsmanship and smart technology.</p>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Tab 2: Cart -->
+    <section id="tab-cart" class="tab-pane">
+      <div class="section-title-wrapper">
+        <h2>Your Shopping Cart</h2>
+        <p>Review your selected items and complete your order.</p>
+      </div>
+
+      <div class="cart-layout">
+        <!-- Cart Items List -->
+        <div class="cart-items-container">
+          <div id="cart-empty-state" class="empty-state">
+            <div class="empty-icon"><i data-lucide="shopping-cart"></i></div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any products to your cart yet.</p>
+            <button class="btn btn-primary" onclick="switchTab('shop')">Start Shopping</button>
+          </div>
+
+          <div id="cart-list" class="cart-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Checkout Summary Panel -->
+        <div class="cart-summary-panel" id="cart-summary-panel">
+          <h3 class="panel-title">Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span class="free-shipping">FREE</span>
+          </div>
+          <hr class="panel-divider">
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+
+          <h3 class="panel-title checkout-title">Shipping Information</h3>
+          <form id="checkout-form" class="checkout-form">
+            <div class="form-group">
+              <label for="checkout-name">Full Name</label>
+              <input type="text" id="checkout-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="checkout-email">Email Address</label>
+              <input type="email" id="checkout-email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label for="checkout-address">Shipping Address</label>
+              <textarea id="checkout-address" rows="3" required placeholder="123 Luxury Ave, Suite 400, New York, NY"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full checkout-btn">
+              Place Order <i data-lucide="credit-card" class="btn-icon"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Orders -->
+    <section id="tab-orders" class="tab-pane">
+      <div class="section-title-wrapper">
+        <h2>Order History</h2>
+        <p>Monitor your active order requests and past checkouts.</p>
+      </div>
+
+      <div id="orders-empty-state" class="empty-state">
+        <div class="empty-icon"><i data-lucide="package"></i></div>
+        <h3>No orders found</h3>
+        <p>You haven't placed any orders yet.</p>
+        <button class="btn btn-primary" onclick="switchTab('shop')">Explore Store</button>
+      </div>
+
+      <div class="orders-list" id="orders-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Tab 4: Admin Panel -->
+    <section id="tab-admin" class="tab-pane">
+      <div class="admin-header-row">
+        <div class="section-title-wrapper">
+          <h2>Product Inventory Management</h2>
+          <p>Create, update, and remove products from the global store database.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openProductModal()">
+          <i data-lucide="plus" class="btn-icon"></i> Add New Product
+        </button>
+      </div>
+
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Product Details</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-product-rows">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Product Modal (Create/Edit) -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Product</h3>
+        <button class="modal-close-btn" onclick="closeProductModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="product-form" class="modal-form">
+        <input type="hidden" id="product-id-field">
+        
+        <div class="form-group">
+          <label for="product-name">Product Name *</label>
+          <input type="text" id="product-name" required placeholder="e.g. Ultra Smart Keyboard">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="product-price">Price ($) *</label>
+            <input type="number" id="product-price" step="0.01" min="0" required placeholder="99.99">
+          </div>
+          <div class="form-group">
+            <label for="product-stock">Stock *</label>
+            <input type="number" id="product-stock" min="0" required placeholder="10">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="product-category">Category *</label>
+          <select id="product-category" required>
+            <option value="" disabled selected>Select Category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Home & Kitchen">Home & Kitchen</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="product-image">Image URL</label>
+          <input type="url" id="product-image" placeholder="https://unsplash.com/...">
+          <small class="form-help">Leave empty to use a stylish placeholder image.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="product-description">Description</label>
+          <textarea id="product-description" rows="4" placeholder="Describe the item features..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 AuraStore Technologies. All rights reserved.</p>
+      <p class="footer-tagline">Engineered with Express, Node.js, and Modular Architecture.</p>
+    </div>
+  </footer>
+
+  <!-- Custom script -->
+  <script src="script.js"></script>
+</body>
+</html>
